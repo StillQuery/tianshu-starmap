@@ -1,0 +1,101 @@
+{
+  "name": "tianshu-dsh",
+  "version": "0.1.0",
+  "description": "天枢·星图（Tianshu StarMap）DeepSeek Harness 插件：零 Token 本地目录星图 + AI 认知星系双引擎，一键洞悉核心主线与知识联系网。",
+  "keywords": [
+    "tianshu",
+    "tianshu-starmap",
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "starmap",
+    "knowledge-graph",
+    "local-files"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib/*.js",
+    "lib/*.d.ts",
+    "core/bin/tianshu-core-*.exe",
+    "core/bin/tianshu-core-linux-*",
+    "core/bin/tianshu-core-darwin-*",
+    "assets/tianshu-icon.png",
+    "assets/tianshu-banner.png",
+    "assets/tianshu-icon.svg",
+    "assets/tianshu-sidebar-icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    },
+    "manifestVersion": 1
+  },
+  "scripts": {
+    "build": "npm run build:core && npm run build:host && npm run build:preview",
+    "build:core": "node scripts/build-core.mjs",
+    "build:host": "tsdown",
+    "build:preview": "tsdown --config tsdown.preview.config.ts",
+    "check": "tsc --noEmit",
+    "test": "node scripts/test-core.mjs",
+    "preview": "node scripts/dev-preview.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-client-locale": ">=0.2.1-rc.5 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-layout": ">=0.2.1-rc.5 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-renderer": ">=0.2.1-rc.5 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-sidebar": ">=0.2.1-rc.5 <0.3.0",
+    "@deepseek-ai/dsh-home-paths": ">=0.2.1-rc.5 <0.3.0",
+    "@deepseek-ai/dsh-host-webserver": ">=0.2.1-rc.5 <0.3.0",
+    "@deepseek-ai/dsh-subprocess": ">=0.2.1-rc.5 <0.3.0",
+    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.5 <0.3.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^18.3.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsdown": "^0.15.0",
+    "typescript": "^5.8.0"
+  },
+  "author": "StillQuery",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StillQuery/tianshu-starmap.git"
+  },
+  "homepage": "https://github.com/StillQuery/tianshu-starmap#readme",
+  "bugs": {
+    "url": "https://github.com/StillQuery/tianshu-starmap/issues"
+  },
+  "license": "MIT"
+}

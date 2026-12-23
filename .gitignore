@@ -1,0 +1,9 @@
+node_modules/
+lib/
+preview-dist/
+.preview-data/
+core/bin/
+*.tgz
+*.log
+.DS_Store
+Thumbs.db
