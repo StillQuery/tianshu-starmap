@@ -24,7 +24,7 @@ export default defineConfig([
     outputOptions: {
       entryFileNames: "[name].js",
       banner:
-        'window.__ModuleLoader__.load({ id: "starmap-dsh", factory: (require) => {\nvar module = { exports: {} }; var exports = module.exports;\n',
+        'window.__ModuleLoader__.load({ id: "tianshu-dsh", factory: (require) => {\nvar module = { exports: {} }; var exports = module.exports;\n',
       footer: "\nreturn module.exports; } });",
     },
   },
