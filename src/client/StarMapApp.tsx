@@ -248,16 +248,6 @@ export function StarMapApp() {
     refreshStatus();
     refreshPlaces();
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setZenMode(false);
-        setNavOpen(true);
-        window.requestAnimationFrame(() => {
-          searchInputRef.current?.focus();
-          searchInputRef.current?.select();
-        });
-        return;
-      }
       if (e.key === "Escape") {
         setViewMenuOpen(false);
         setModelMenuOpen(false);
@@ -996,11 +986,11 @@ export function StarMapApp() {
                 {dirBreadcrumbs.length > 1 && (
                   <button
                     type="button"
-                    className="sm-icon-btn"
+                    className="sm-back-btn"
                     onClick={goParentDir}
                     title="返回上一级目录 (Backspace)"
                   >
-                    ←
+                    ← 上一级
                   </button>
                 )}
                 <div className="sm-scope-crumbs" title={dirBreadcrumbs.map((b) => b.label).join(" / ")}>
@@ -1463,7 +1453,7 @@ export function StarMapApp() {
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="搜索文件或星系…"
                       />
-                      {searchQuery ? (
+                      {searchQuery && (
                         <button
                           type="button"
                           className="sm-nav-search-clear"
@@ -1472,8 +1462,6 @@ export function StarMapApp() {
                         >
                           ✕
                         </button>
-                      ) : (
-                        <kbd className="sm-kbd">Ctrl K</kbd>
                       )}
                     </div>
 
@@ -1699,7 +1687,6 @@ export function StarMapApp() {
                         <li><b>单击星云</b>：进入子目录或主题星系</li>
                         <li><b>单击星点</b>：查看详情与关联文件</li>
                         <li><b>双击星点</b>：聚焦它的全部关系网</li>
-                        <li><b>Ctrl+K</b>：快速搜索文件或星系</li>
                         <li><b>Backspace / Esc</b>：返回上一级 / 退出聚焦</li>
                       </ul>
                     </div>

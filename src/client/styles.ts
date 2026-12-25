@@ -306,6 +306,31 @@ export const STARMAP_CSS = `
   margin-left: 4px;
 }
 
+.sm-back-btn {
+  height: 26px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--sm-accent-border);
+  border-radius: 6px;
+  background: var(--sm-accent-soft);
+  color: var(--sm-text);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
+}
+
+.sm-back-btn:hover {
+  border-color: var(--sm-accent);
+  background: rgba(77, 107, 254, 0.24);
+  color: var(--sm-text);
+}
+
 .sm-icon-btn {
   width: 24px;
   height: 24px;
@@ -448,36 +473,51 @@ export const STARMAP_CSS = `
 
 .sm-dir-ignore-btn {
   flex: none;
-  height: 24px;
-  padding: 0 7px;
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 5px;
-  background: transparent;
-  color: var(--sm-glass-muted);
-  font-size: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sm-glass-text);
+  font-size: 11.5px;
+  font-weight: 500;
   cursor: pointer;
-  opacity: 0.78;
-  transition: opacity 0.12s, background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.sm-dir-row:hover .sm-dir-ignore-btn {
   opacity: 1;
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
 }
 
 .sm-dir-ignore-btn:hover {
-  border-color: rgba(148, 163, 184, 0.45);
-  background: rgba(148, 163, 184, 0.14);
-  color: var(--sm-glass-text);
+  border-color: rgba(248, 113, 113, 0.65);
+  background: rgba(248, 113, 113, 0.16);
+  color: #fecaca;
 }
 
 .sm-dir-ignore-btn.is-on {
   opacity: 1;
-  border-color: rgba(220, 38, 38, 0.45);
-  background: rgba(220, 38, 38, 0.12);
-  color: var(--sm-danger);
-  font-size: 11px;
-  font-weight: 500;
-  padding: 0 6px;
+  border-color: rgba(248, 113, 113, 0.65);
+  background: rgba(220, 38, 38, 0.22);
+  color: #fca5a5;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 0 8px;
+}
+
+.sm-root[data-canvas-theme="light"] .sm-dir-ignore-btn {
+  border-color: rgba(15, 23, 42, 0.22);
+  background: rgba(15, 23, 42, 0.06);
+  color: #27272a;
+}
+
+.sm-root[data-canvas-theme="light"] .sm-dir-ignore-btn:hover {
+  border-color: rgba(220, 38, 38, 0.55);
+  background: rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
+}
+
+.sm-root[data-canvas-theme="light"] .sm-dir-ignore-btn.is-on {
+  border-color: rgba(220, 38, 38, 0.55);
+  background: rgba(220, 38, 38, 0.14);
+  color: #b91c1c;
 }
 
 .sm-plan-ignored-note {
@@ -535,64 +575,6 @@ export const STARMAP_CSS = `
   border-radius: 50%;
   background: var(--sm-amber);
   box-shadow: 0 0 6px rgba(229, 191, 106, 0.7);
-}
-
-.sm-ai-scope-bar {
-  position: absolute;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: min(720px, calc(100% - 340px));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 7px 14px;
-  border: 1px solid var(--sm-accent-border);
-  border-radius: 9px;
-  background: var(--sm-overlay-bg);
-  backdrop-filter: blur(12px);
-  z-index: 15;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-}
-
-.sm-ai-scope-main {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.sm-ai-scope-badge {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--sm-accent);
-  white-space: nowrap;
-}
-
-.sm-ai-scope-main b {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--sm-text);
-  white-space: nowrap;
-}
-
-.sm-ai-scope-desc {
-  font-size: 12px;
-  color: var(--sm-text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.sm-ai-scope-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
-  font-size: 11px;
-  color: var(--sm-text-dim);
-  white-space: nowrap;
 }
 
 .sm-scope-select {
