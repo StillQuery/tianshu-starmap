@@ -142,6 +142,7 @@ export function StarMapApp() {
   });
   const [legendOpen, setLegendOpen] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
+  const [dirMenu, setDirMenu] = useState<{ dirId: string; x: number; y: number } | null>(null);
 
   const [sectors, setSectors] = useState<SectorSummary[]>([]);
   const [edgeFilter, setEdgeFilter] = useState<Set<EdgeKind>>(
@@ -252,6 +253,7 @@ export function StarMapApp() {
         setViewMenuOpen(false);
         setModelMenuOpen(false);
         setLegendOpen(false);
+        setDirMenu(null);
         setSearchQuery((q) => (q ? "" : q));
         setZenMode((z) => {
           if (z) return false;
@@ -304,6 +306,7 @@ export function StarMapApp() {
   }, [activeSnapshot]);
 
   const activeNode = activeNodeId ? (nodeMap.get(activeNodeId) ?? null) : null;
+  const dirMenuNode = dirMenu ? (nodeMap.get(dirMenu.dirId) ?? null) : null;
 
   useEffect(() => {
     if (!activeNode) return;
@@ -879,6 +882,7 @@ export function StarMapApp() {
         if (viewMenuOpen) setViewMenuOpen(false);
         if (modelMenuOpen) setModelMenuOpen(false);
         if (legendOpen) setLegendOpen(false);
+        if (dirMenu) setDirMenu(null);
       }}
     >
       {/* Single Clean 44px Top Cockpit Bar (no second row, no floating top overlap!) */}
@@ -1385,9 +1389,16 @@ export function StarMapApp() {
                 onSectorsComputed={setSectors}
                 onZoomChange={setZoomPercent}
                 onEnterDir={(dirId) => {
+                  setDirMenu(null);
                   setFocusGraphNodeId(null);
                   setCurrentDirId(dirId);
                   setActiveNodeId(null);
+                }}
+                onContextGalaxy={(dirId, x, y) => {
+                  setViewMenuOpen(false);
+                  setModelMenuOpen(false);
+                  setLegendOpen(false);
+                  setDirMenu({ dirId, x, y });
                 }}
                 onFocusGraphNode={(nodeId) => enterFocusGraph(nodeId)}
                 onSelectNode={(id) => {
@@ -1562,12 +1573,27 @@ export function StarMapApp() {
                             ) : (
                               <div className="sm-hud-list">
                                 {sectors.map((sec) => (
-                                  <div key={sec.key} className={`sm-dir-row ${sec.aiIgnored ? "is-ignored" : ""}`}>
+                                  <div
+                                    key={sec.key}
+                                    className={`sm-dir-row ${sec.aiIgnored ? "is-ignored" : ""}`}
+                                    onContextMenu={(e) => {
+                                      e.preventDefault();
+                                      setViewMenuOpen(false);
+                                      setModelMenuOpen(false);
+                                      setLegendOpen(false);
+                                      setDirMenu({ dirId: sec.id, x: e.clientX, y: e.clientY });
+                                    }}
+                                  >
                                     <button
                                       type="button"
                                       className="sm-hud-link"
-                                      title={sec.summary || sec.title}
+                                      title={
+                                        viewMode === "physical" && sec.kind === "directory"
+                                          ? `${sec.title}（右键可设置 AI 忽略）`
+                                          : sec.summary || sec.title
+                                      }
                                       onClick={() => {
+                                        setDirMenu(null);
                                         setFocusGraphNodeId(null);
                                         setCurrentDirId(sec.id);
                                         setActiveNodeId(null);
@@ -1578,31 +1604,9 @@ export function StarMapApp() {
                                         <span>{sec.kind === "virtual_group" ? `✦ ${sec.title}` : sec.title}</span>
                                         {viewMode === "ai" && sec.summary && <small>{sec.summary}</small>}
                                       </div>
+                                      {sec.aiIgnored && <em className="sm-dir-ignored-tag">已忽略</em>}
                                       <b>{sec.count}</b>
                                     </button>
-                                    {viewMode === "physical" && sec.kind === "directory" && (
-                                      <button
-                                        type="button"
-                                        className={`sm-dir-ignore-btn ${sec.aiIgnored ? "is-on" : ""}`}
-                                        title={
-                                          sec.aiIgnored
-                                            ? "已对 AI 星系忽略（点击恢复参与生成）"
-                                            : "生成 AI 星系时跳过此目录（物理视图不受影响）"
-                                        }
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          const next = !sec.aiIgnored;
-                                          void handlePatchNode(
-                                            { nodeId: sec.id, aiIgnored: next },
-                                            next
-                                              ? `已标记「${sec.title}」为 AI 忽略（物理目录不受影响）`
-                                              : `已恢复「${sec.title}」参与 AI 星系生成`,
-                                          );
-                                        }}
-                                      >
-                                        {sec.aiIgnored ? "已忽略" : "忽略"}
-                                      </button>
-                                    )}
                                   </div>
                                 ))}
                               </div>
@@ -1685,6 +1689,7 @@ export function StarMapApp() {
                       </div>
                       <ul className="sm-legend-tips">
                         <li><b>单击星云</b>：进入子目录或主题星系</li>
+                        <li><b>右键星云</b>：设置 AI 忽略或快捷操作</li>
                         <li><b>单击星点</b>：查看详情与关联文件</li>
                         <li><b>双击星点</b>：聚焦它的全部关系网</li>
                         <li><b>Backspace / Esc</b>：返回上一级 / 退出聚焦</li>
@@ -2200,6 +2205,70 @@ export function StarMapApp() {
         )}
 
         {toast && <div className="sm-toast">{toast}</div>}
+
+        {dirMenu && dirMenuNode && (
+          <div
+            className="sm-ctx-menu"
+            style={{
+              left: Math.max(8, Math.min(dirMenu.x, (typeof window !== "undefined" ? window.innerWidth : 1200) - 228)),
+              top: Math.max(8, Math.min(dirMenu.y, (typeof window !== "undefined" ? window.innerHeight : 800) - 168)),
+            }}
+            onClick={(e) => e.stopPropagation()}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            <div className="sm-ctx-head" title={dirMenuNode.relPath || dirMenuNode.name}>
+              {dirMenuNode.displayTitle || dirMenuNode.name}
+            </div>
+            <button
+              type="button"
+              className="sm-ctx-item"
+              onClick={() => {
+                const targetId = dirMenuNode.id;
+                setDirMenu(null);
+                setFocusGraphNodeId(null);
+                setCurrentDirId(targetId);
+                setActiveNodeId(null);
+              }}
+            >
+              <span>↳ 进入此{viewMode === "ai" ? "星系" : "目录"}</span>
+            </button>
+            {viewMode === "physical" && dirMenuNode.kind === "directory" && (
+              <>
+                <button
+                  type="button"
+                  className={`sm-ctx-item ${dirMenuNode.aiIgnored ? "is-restore" : "is-danger"}`}
+                  onClick={() => {
+                    const next = !dirMenuNode.aiIgnored;
+                    const label = dirMenuNode.displayTitle || dirMenuNode.name;
+                    setDirMenu(null);
+                    void handlePatchNode(
+                      { nodeId: dirMenuNode.id, aiIgnored: next },
+                      next
+                        ? `已标记「${label}」为 AI 忽略（物理目录不受影响）`
+                        : `已恢复「${label}」参与 AI 星系生成`,
+                    );
+                  }}
+                >
+                  <span>{dirMenuNode.aiIgnored ? "✓ 取消 AI 忽略（恢复参与）" : "⊘ 生成 AI 星系时忽略"}</span>
+                </button>
+                {!dirMenuNode.aiIgnored && (
+                  <button
+                    type="button"
+                    className="sm-ctx-item"
+                    disabled={planLoading || aiBuilding}
+                    onClick={() => {
+                      const targetId = dirMenuNode.id;
+                      setDirMenu(null);
+                      void openAiGalaxyPlanner(targetId);
+                    }}
+                  >
+                    <span>✦ 仅为此目录生成 AI 星系</span>
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        )}
 
         {pickerOpen && (
           <FolderPickerModal

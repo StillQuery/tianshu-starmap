@@ -471,53 +471,83 @@ export const STARMAP_CSS = `
   text-decoration: line-through;
 }
 
-.sm-dir-ignore-btn {
+.sm-dir-ignored-tag {
   flex: none;
-  height: 26px;
-  padding: 0 9px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--sm-glass-text);
-  font-size: 11.5px;
+  font-style: normal;
+  font-size: 10.5px;
   font-weight: 500;
-  cursor: pointer;
-  opacity: 1;
-  transition: background 0.14s, border-color 0.14s, color 0.14s;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  background: rgba(220, 38, 38, 0.16);
+  color: var(--sm-danger);
 }
 
-.sm-dir-ignore-btn:hover {
-  border-color: rgba(248, 113, 113, 0.65);
-  background: rgba(248, 113, 113, 0.16);
-  color: #fecaca;
+.sm-ctx-menu {
+  position: fixed;
+  z-index: 60;
+  min-width: 210px;
+  max-width: 260px;
+  padding: 5px;
+  border: 1px solid var(--sm-border-strong);
+  border-radius: 9px;
+  background: var(--sm-bg-elevated);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.sm-dir-ignore-btn.is-on {
-  opacity: 1;
-  border-color: rgba(248, 113, 113, 0.65);
-  background: rgba(220, 38, 38, 0.22);
-  color: #fca5a5;
+.sm-ctx-head {
+  padding: 6px 9px 7px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid var(--sm-border);
   font-size: 11.5px;
   font-weight: 600;
-  padding: 0 8px;
+  color: var(--sm-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.sm-root[data-canvas-theme="light"] .sm-dir-ignore-btn {
-  border-color: rgba(15, 23, 42, 0.22);
-  background: rgba(15, 23, 42, 0.06);
-  color: #27272a;
+.sm-ctx-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sm-text);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
 }
 
-.sm-root[data-canvas-theme="light"] .sm-dir-ignore-btn:hover {
-  border-color: rgba(220, 38, 38, 0.55);
-  background: rgba(220, 38, 38, 0.1);
-  color: #b91c1c;
+.sm-ctx-item:hover:not(:disabled) {
+  background: var(--sm-bg-hover);
 }
 
-.sm-root[data-canvas-theme="light"] .sm-dir-ignore-btn.is-on {
-  border-color: rgba(220, 38, 38, 0.55);
-  background: rgba(220, 38, 38, 0.14);
-  color: #b91c1c;
+.sm-ctx-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sm-ctx-item.is-danger {
+  color: var(--sm-danger);
+}
+
+.sm-ctx-item.is-danger:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.14);
+}
+
+.sm-ctx-item.is-restore {
+  color: var(--sm-green);
+}
+
+.sm-ctx-item.is-restore:hover:not(:disabled) {
+  background: rgba(34, 197, 94, 0.14);
 }
 
 .sm-plan-ignored-note {

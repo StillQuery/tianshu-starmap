@@ -37,6 +37,7 @@ interface StarCanvasProps {
   showLabels: boolean;
   zenMode: boolean;
   onEnterDir(dirId: string): void;
+  onContextGalaxy?(dirId: string, clientX: number, clientY: number): void;
   onFocusGraphNode?(nodeId: string): void;
   onSelectNode(nodeId: string, multi: boolean): void;
   onBoxSelect(nodeIds: string[]): void;
@@ -987,6 +988,7 @@ export const StarCanvas = React.forwardRef<StarCanvasHandle, StarCanvasProps>(fu
     showLabels,
     zenMode,
     onEnterDir,
+    onContextGalaxy,
     onFocusGraphNode,
     onSelectNode,
     onBoxSelect,
@@ -2088,6 +2090,18 @@ export const StarCanvas = React.forwardRef<StarCanvasHandle, StarCanvasProps>(fu
     }
   };
 
+  const handleContextMenu = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (!onContextGalaxy) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    const hit = hitTest(sx, sy);
+    if (hit && hit.kind === "galaxy") {
+      e.preventDefault();
+      onContextGalaxy(hit.id, e.clientX, e.clientY);
+    }
+  };
+
   return (
     <div className="sm-canvas-wrap">
       <canvas
@@ -2105,6 +2119,7 @@ export const StarCanvas = React.forwardRef<StarCanvasHandle, StarCanvasProps>(fu
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onDoubleClick={handleDoubleClick}
+        onContextMenu={handleContextMenu}
         onMouseLeave={() => {
           dragRef.current = null;
           setHoveredEntity(null);
