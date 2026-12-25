@@ -1,16 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Astrolabe open orbital arcs -->
-  <path d="M 12 2.8 A 9.2 9.2 0 0 1 20.6 8.8" opacity="0.55"/>
-  <path d="M 12 21.2 A 9.2 9.2 0 0 1 3.4 15.2" opacity="0.55"/>
-  <path d="M 20.8 14.5 A 9.2 9.2 0 0 1 15.8 20.4" stroke-dasharray="1.8 2.4" opacity="0.45"/>
-  <!-- Constellation links -->
-  <path d="M 6.2 6.8 L 10.1 10.3 M 17.8 7.6 L 13.9 10.4 M 13.6 13.7 L 17.4 17.2 M 10.2 13.8 L 6.8 17.4" stroke-width="1.35" opacity="0.8"/>
-  <!-- Satellite stars -->
-  <circle cx="5.2" cy="5.8" r="1.4" fill="currentColor" stroke="none"/>
-  <circle cx="18.8" cy="6.8" r="1.6" fill="currentColor" stroke="none"/>
-  <circle cx="18.3" cy="18.1" r="1.4" fill="currentColor" stroke="none"/>
-  <circle cx="5.8" cy="18.2" r="1.2" fill="currentColor" stroke="none"/>
-  <!-- Central Tianshu 4-point pivot star -->
-  <path d="M 12 7.6 L 13.1 10.9 L 16.4 12 L 13.1 13.1 L 12 16.4 L 10.9 13.1 L 7.6 12 L 10.9 10.9 Z" fill="currentColor" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 12 3 A 9 9 0 0 1 20.6 9.3" opacity="0.65"/>
+  <path d="M 19.8 16.5 A 9 9 0 0 1 5.6 18.4" opacity="0.65"/>
+  <path d="M 3.3 14.3 A 9 9 0 0 1 8.5 3.7" opacity="0.65"/>
+  <circle cx="19.2" cy="6.2" r="1.7" fill="currentColor" stroke="none"/>
+  <circle cx="5.2" cy="18.2" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="5.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/>
+  <path d="M 12 6.8 L 13.4 10.6 L 17.2 12 L 13.4 13.4 L 12 17.2 L 10.6 13.4 L 6.8 12 L 10.6 10.6 Z" fill="currentColor" stroke="none"/>
 </svg>

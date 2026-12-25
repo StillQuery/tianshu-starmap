@@ -16,12 +16,14 @@
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
+  "icon": "assets/tianshu-icon-256.png",
   "exports": {
     ".": {
       "types": "./lib/index.d.ts",
       "default": "./lib/index.js"
     },
     "./client": "./lib/client.js",
+    "./icon": "./assets/tianshu-icon-256.png",
     "./package.json": "./package.json",
     "./cordis.patch.yml": "./cordis.patch.yml"
   },
@@ -32,6 +34,7 @@
     "core/bin/tianshu-core-linux-*",
     "core/bin/tianshu-core-darwin-*",
     "assets/tianshu-icon.png",
+    "assets/tianshu-icon-256.png",
     "assets/tianshu-banner.png",
     "assets/tianshu-icon.svg",
     "assets/tianshu-sidebar-icon.svg",
